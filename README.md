@@ -1,0 +1,41 @@
+## mcpkit — tools for AI agents
+
+Small, fast tools for AI agents, n8n and data pipelines, hosted on [Apify](https://apify.com/mcpkit). Every tool works as an MCP tool through Apify MCP, as a plain HTTP API, and in n8n or Make. You pay per result; failed items are free.
+
+| Tool | What it does | Price (Free plan) |
+|---|---|---|
+| [PDF to Markdown & Text Extractor](https://apify.com/mcpkit/pdf-to-markdown) | PDF, Word, Excel, PowerPoint and scans (optional OCR) to Markdown, JSON tables and RAG chunks with page numbers | $0.003 per document |
+| [Website Tech Stack Detector](https://apify.com/mcpkit/tech-stack-detector) | CMS, frameworks, analytics and ad pixels of any website, plus the company's email provider and SaaS tools from DNS | $0.002 per domain |
+| [Merge, Dedupe & Transform Datasets](https://apify.com/mcpkit/merge-dedup-datasets) | Merge Apify datasets and CSV, JSON or Excel files, remove duplicates, filter and reshape rows, export CSV or XLSX | $0.05 per 1,000 rows |
+
+### Use with Claude, Cursor or any MCP client
+
+```json
+{
+  "mcpServers": {
+    "mcpkit": {
+      "url": "https://mcp.apify.com/?tools=mcpkit/pdf-to-markdown,mcpkit/tech-stack-detector,mcpkit/merge-dedup-datasets",
+      "headers": { "Authorization": "Bearer <APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+Get a token at [Apify Console → Settings → API & Integrations](https://console.apify.com/settings/integrations). Keep only the tools you need in `tools=`.
+
+### Use as an API
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/mcpkit~pdf-to-markdown/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer <APIFY_TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{"urls": ["https://arxiv.org/pdf/1706.03762"]}'
+```
+
+### Ready-to-run examples
+
+- PDF: [tables to JSON](https://apify.com/mcpkit/pdf-to-markdown/examples/pdf-tables-to-json-markdown), [Word to Markdown](https://apify.com/mcpkit/pdf-to-markdown/examples/word-docx-to-markdown), [Excel to JSON](https://apify.com/mcpkit/pdf-to-markdown/examples/excel-to-json-markdown), [RAG chunks](https://apify.com/mcpkit/pdf-to-markdown/examples/pdf-to-rag-chunks), [image to text (OCR)](https://apify.com/mcpkit/pdf-to-markdown/examples/image-to-text-ocr), [scanned PDF OCR](https://apify.com/mcpkit/pdf-to-markdown/examples/scanned-pdf-to-text-ocr)
+- Websites: [Shopify store checker](https://apify.com/mcpkit/tech-stack-detector/examples/shopify-store-checker), [email provider lookup](https://apify.com/mcpkit/tech-stack-detector/examples/email-provider-saas-lookup), [CMS detector](https://apify.com/mcpkit/tech-stack-detector/examples/cms-detector), [marketing stack](https://apify.com/mcpkit/tech-stack-detector/examples/marketing-stack-checker)
+- Data: [remove duplicates from CSV](https://apify.com/mcpkit/merge-dedup-datasets/examples/remove-duplicates-csv), [JSON to CSV](https://apify.com/mcpkit/merge-dedup-datasets/examples/json-to-csv), [merge files](https://apify.com/mcpkit/merge-dedup-datasets/examples/merge-files-remove-duplicates), [filter CSV to Excel](https://apify.com/mcpkit/merge-dedup-datasets/examples/filter-csv-to-excel)
+
+Found a file or website that breaks a tool? Open an issue on the tool's Apify page.
